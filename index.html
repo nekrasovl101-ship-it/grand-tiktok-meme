@@ -99,6 +99,12 @@
   .gtm2 h2 span{color:var(--cyan)}
   .gtm2 ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px;max-width:720px;margin:10px 0 28px;position:relative}
   .gtm2 li::before{content:"▸ ";color:var(--pink)}
+  .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0;position:relative}
+  .gal img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
+  .wide{width:100%;border-radius:18px;border:1px solid var(--line);margin:8px 0 6px;position:relative;background:#9aa0b0}
+  .cap{color:var(--muted);font-size:14px;margin-bottom:22px;position:relative}
+  .gtm2 .grid3{position:relative;margin-top:10px}
+  @media (max-width:560px){ .gal{grid-template-columns:1fr} }
   .progress{max-width:520px;height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
   .progress i{position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:999px;animation:load 3s ease-in-out infinite alternate}
   @keyframes load{to{width:16%}}
@@ -120,18 +126,18 @@
 
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="assets/logo.png" alt="">GTM</a>
-  <ul><li><a href="#download">Скачать</a></li><li><a href="#game">Игра</a></li><li><a href="#controls">Управление</a></li><li><a href="#gtm2">GTM 2</a></li></ul>
+  <ul><li><a href="#download">Скачать</a></li><li><a href="#game">Игра</a></li><li><a href="#controls">Управление</a></li><li><a href="#gtm2">GTM 2 🔥</a></li></ul>
 </div></nav>
 
 <header class="hero"><div class="wrap">
   <div>
-    <span class="tag"><span class="dot"></span>GTM 1 · в разработке</span>
+    <span class="tag"><span class="dot"></span>GTM 2 «Мемск» вышел · ранний доступ</span>
     <h1>GRAND<br><span>TIKTOK</span><br>MEME</h1>
     <p class="lead">Мемный открытый город в духе GTA. Ты — начинающий блогер. Гоняй на тачках, снимай колобков и зайцев, набирай лайки и становись топом города.</p>
     <div class="cta">
       <a class="btn btn-pink" href="play/">▶ Играть в браузере (бета)</a>
-      <a class="btn btn-ghost" href="#download">⬇ Скачать GTM 1</a>
-      <a class="btn btn-ghost" href="#gtm2">GTM 2 — скоро</a>
+      <a class="btn btn-ghost" href="#gtm2">⬇ Скачать GTM 2</a>
+      <a class="btn btn-ghost" href="#download">GTM 1</a>
     </div>
   </div>
   <img class="hero-logo" src="assets/logo.png" alt="Grand TikTok Meme">
@@ -158,7 +164,7 @@
         <li>Открой DMG и перетащи игру в «Программы».</li>
         <li>Первый запуск: правый клик по игре → «Открыть» → «Открыть» (приложение пока без подписи Apple).</li>
       </ol></details>
-      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/latest/download/GTM_Grand_TikTok_Meme_v0.1.dmg">⬇ Скачать DMG</a>
+      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v0.1/GTM_Grand_TikTok_Meme_v0.1.dmg">⬇ Скачать DMG</a>
     </div>
 
     <div class="dl">
@@ -169,7 +175,7 @@
         <li>IPA без подписи — подпиши её своим Apple ID через Sideloadly, ESign и т. п.</li>
         <li>Установи и запускай: джойстик слева, свайп справа — камера.</li>
       </ol></details>
-      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/latest/download/GTM_iPhone_Port.ipa">⬇ Скачать IPA</a>
+      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v0.1/GTM_iPhone_Port.ipa">⬇ Скачать IPA</a>
     </div>
 
     <div class="dl soon">
@@ -211,17 +217,57 @@
 
 <section id="gtm2"><div class="wrap">
   <div class="gtm2">
-    <span class="tag"><span class="dot"></span>Анонс</span>
-    <h2 style="margin-top:18px">GRAND TIKTOK MEME <span>2</span></h2>
-    <p class="lead" style="color:var(--muted);max-width:620px;position:relative">Сиквел уже в разработке. Новый город, все новые персонажи и сюжет — путь блогера от нуля до топа.</p>
+    <span class="tag"><span class="dot"></span>Вышел · ранний доступ</span>
+    <h2 style="margin-top:18px">GTM <span>2</span> — МЕМСК</h2>
+    <p class="lead" style="color:var(--muted);max-width:680px;position:relative">Огромный город по своей карте: хрущёвки Спальника, высотки Центра, порт, пляж с колесом обозрения и Остров кроликов. Угоняй тачки, фармь лайки и не попадись модераторам.</p>
+    <div class="gal">
+      <img src="assets/gtm2_shot1.jpg" alt="Хрущёвки и угнанная жига" loading="lazy">
+      <img src="assets/gtm2_shot2.jpg" alt="Большая карта Мемска" loading="lazy">
+      <img src="assets/gtm2_shot4.jpg" alt="Свин-работяга гуляет по городу" loading="lazy">
+      <img src="assets/gtm2_shot3.jpg" alt="Выбор аватарки" loading="lazy">
+    </div>
     <ul>
-      <li>Полностью новые мем-персонажи</li>
-      <li>Новый район и новые тачки</li>
-      <li>Сюжетные миссии</li>
-      <li>Анимации и танцы из трендов</li>
+      <li>Город раза в 3 больше, чем в GTM 1</li>
+      <li>Мини-карта и большая карта как в GTA (M)</li>
+      <li>Здоровье, смех-метр и РЖАКА-режим ×2</li>
+      <li>Угон тачек — водила орёт «Эй, 67!»</li>
+      <li>Бан-уровень: за тобой гоняют модераторы</li>
+      <li>10 аватарок: новые люди + мемы из GTM 1 (C)</li>
+      <li>Советские тачки: жига, такси, буханка</li>
+      <li>Новый свет, тени и хрущёвки с балконами</li>
     </ul>
-    <div class="progress"><i></i></div>
-    <p style="margin-top:10px;color:var(--muted);font-size:14px;position:relative">Статус: в разработке</p>
+    <img class="wide" src="assets/gtm2_cast.jpg" alt="Персонажи GTM 2" loading="lazy">
+    <p class="cap">Новые персонажи: блогер, тиктокерша, таксист Шарик, свин в каске, Бэйби-Бро 2.0 и модератор.</p>
+    <img class="wide" src="assets/gtm2_cars.jpg" alt="Тачки GTM 2" loading="lazy">
+    <p class="cap">Тачки Мемска: жига, хэтчбек, такси, машина модераторов и буханка.</p>
+    <div class="grid3">
+      <div class="dl">
+        <div class="icon">💻</div>
+        <h3>macOS — DMG</h3>
+        <div class="meta">GTM 2 · Mac на Apple Silicon</div>
+        <details><summary>Как установить</summary><ol>
+          <li>Открой DMG и перетащи GTM 2 в «Программы».</li>
+          <li>Первый запуск: правый клик → «Открыть» → «Открыть».</li>
+        </ol></details>
+        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v2.0/GTM2_Memsk_v2.0.dmg">⬇ Скачать DMG</a>
+      </div>
+      <div class="dl">
+        <div class="icon">📱</div>
+        <h3>iPhone — IPA</h3>
+        <div class="meta">GTM 2 · iOS 15+ · порт на iPhone</div>
+        <details><summary>Как установить</summary><ol>
+          <li>IPA без подписи — подпиши своим Apple ID через Sideloadly, ESign и т. п.</li>
+          <li>Джойстик слева, свайп справа — камера.</li>
+        </ol></details>
+        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v2.0/GTM2_Memsk_iPhone.ipa">⬇ Скачать IPA</a>
+      </div>
+      <div class="dl soon">
+        <div class="icon">🤖</div>
+        <h3>Android — APK</h3>
+        <div class="meta">Порт на Android · скоро</div>
+        <a class="btn btn-ghost" aria-disabled="true">⏳ В разработке</a>
+      </div>
+    </div>
   </div>
 </div></section>
 
