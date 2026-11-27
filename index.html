@@ -71,6 +71,9 @@
   .dl .meta{color:var(--muted);font-size:14px}
   .dl .btn{margin-top:auto;justify-content:center}
   .dl.soon{border-style:dashed}
+  .web{display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:linear-gradient(120deg,rgba(255,45,141,.18),var(--card));border:1px solid var(--pink);border-radius:22px;padding:24px 26px;margin-bottom:20px}
+  .web .icon{font-size:40px}.web h3{font-size:24px}.web .meta{color:var(--muted);font-size:14px;margin-top:4px}.web .grow{flex:1;min-width:220px}
+  .web .b{background:var(--pink);color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:4px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
   .dl.soon::after{content:"В РАЗРАБОТКЕ";position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:var(--yellow);color:#000;
        font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 44px}
   details{margin-top:6px;font-size:14px;color:var(--muted)} summary{cursor:pointer;color:var(--text);font-weight:600}
@@ -126,7 +129,8 @@
     <h1>GRAND<br><span>TIKTOK</span><br>MEME</h1>
     <p class="lead">Мемный открытый город в духе GTA. Ты — начинающий блогер. Гоняй на тачках, снимай колобков и зайцев, набирай лайки и становись топом города.</p>
     <div class="cta">
-      <a class="btn btn-pink" href="#download">⬇ Скачать GTM 1</a>
+      <a class="btn btn-pink" href="play/">▶ Играть в браузере (бета)</a>
+      <a class="btn btn-ghost" href="#download">⬇ Скачать GTM 1</a>
       <a class="btn btn-ghost" href="#gtm2">GTM 2 — скоро</a>
     </div>
   </div>
@@ -137,6 +141,13 @@
   <div class="kicker">Скачать</div>
   <h2>GTM 1</h2>
   <div class="version"><span class="chip">Версия 0.1</span><span class="chip warn">Ранний доступ — игра в разработке</span><span>Бесплатно</span></div>
+
+  <div class="web">
+    <div class="icon">🌐</div>
+    <div class="grow"><h3>Играть в браузере <span class="b">БЕТА</span></h3>
+      <div class="meta">Без установки, прямо на сайте · ~25 МБ · графика: низкая и средняя (Ультра — в DMG)</div></div>
+    <a class="btn btn-pink" href="play/">▶ Играть</a>
+  </div>
 
   <div class="grid3">
     <div class="dl">

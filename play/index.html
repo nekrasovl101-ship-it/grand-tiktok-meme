@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>GTM — Браузерная бета</title>
+<link rel="icon" href="../assets/logo.png">
+<style>
+  :root{--pink:#ff2d8d;--bg:#0b0b12;--card:#15151f;--line:#2a2a3a;--text:#f3f3f7;--muted:#9a9ab0;--yellow:#ffd23f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line)}
+  header a.back{color:var(--muted);text-decoration:none;font-weight:700}
+  header a.back:hover{color:var(--text)}
+  header img{height:34px}
+  .beta{background:var(--pink);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+  header .sp{flex:1}
+  header button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+  main{display:flex;flex-direction:column;align-items:center;padding:18px}
+  #box{position:relative;width:min(100%,calc((100vh - 190px)*16/9));aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  #unity-canvas{width:100%;height:100%;display:block;background:#000}
+  #loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#2a0f22,#000 70%)}
+  #loader img{width:min(60%,520px)}
+  .bar{width:min(70%,460px);height:12px;border-radius:99px;background:#222;overflow:hidden}
+  .bar div{height:100%;width:0;background:var(--pink);transition:width .2s}
+  #pct{color:var(--muted);font-weight:700}
+  .tips{max-width:960px;margin-top:14px;color:var(--muted);font-size:14px;line-height:1.6;text-align:center}
+  .tips b{color:var(--text)}
+  .warn{color:var(--yellow)}
+  #err{display:none;position:absolute;inset:auto 0 0 0;background:#b3123e;color:#fff;padding:10px;font-size:14px}
+  body.mobile header,body.mobile .tips{display:none}
+  body.mobile main{padding:0}
+  body.mobile #box{width:100vw;height:100vh;aspect-ratio:auto;border-radius:0;border:0}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← На сайт</a>
+  <img src="../assets/logo.png" alt="GTM">
+  <span class="beta">БРАУЗЕРНАЯ БЕТА</span>
+  <span class="sp"></span>
+  <button id="fs">⛶ На весь экран</button>
+</header>
+<main>
+  <div id="box">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loader"><img src="../assets/logo.png" alt=""><div class="bar"><div id="fill"></div></div><div id="pct">Загрузка… 0%</div></div>
+    <div id="err"></div>
+  </div>
+  <p class="tips">
+    <b>WASD</b> — ходить · <b>мышь</b> — камера · <b>Shift</b> — бег · <b>Пробел</b> — прыжок · <b>F</b> — сесть в тачку · <b>E</b> — снять мем · <b>Esc</b> — пауза<br>
+    Кликни по игре, чтобы захватить мышь. <span class="warn">Это бета: графика только низкая и средняя, Ультра — в DMG-версии.</span> Лучше всего идёт в Chrome на компе.
+  </p>
+</main>
+<script>
+  const canvas = document.querySelector("#unity-canvas");
+  const mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+  if (mobile) document.body.classList.add("mobile");
+  const err = (m) => { const e = document.querySelector("#err"); e.textContent = m; e.style.display = "block"; };
+  const config = {
+    dataUrl: "Build/WebGL.data.unityweb",
+    frameworkUrl: "Build/WebGL.framework.js.unityweb",
+    codeUrl: "Build/WebGL.wasm.unityweb",
+    streamingAssetsUrl: "StreamingAssets",
+    companyName: "Leva Nekrasov",
+    productName: "GTM Browser Beta",
+    productVersion: "0.4-beta",
+    showBanner: (msg, type) => { if (type === "error") err(msg); else console.log(msg); },
+  };
+  if (mobile) config.devicePixelRatio = 1;
+  const s = document.createElement("script");
+  s.src = "Build/WebGL.loader.js";
+  s.onload = () => {
+    createUnityInstance(canvas, config, (p) => {
+      document.querySelector("#fill").style.width = (p * 100) + "%";
+      document.querySelector("#pct").textContent = "Загрузка… " + Math.round(p * 100) + "%";
+    }).then((inst) => {
+      document.querySelector("#loader").style.display = "none";
+      document.querySelector("#fs").onclick = () => inst.SetFullscreen(1);
+    }).catch((m) => err("Не запустилось: " + m));
+  };
+  s.onerror = () => err("Не удалось загрузить игру. Обнови страницу.");
+  document.body.appendChild(s);
+</script>
+</body>
+</html>
