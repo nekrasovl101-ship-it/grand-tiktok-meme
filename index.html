@@ -3,370 +3,203 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTM — Grand TikTok Meme</title>
-<meta name="description" content="GTM — Grand TikTok Meme: мемный открытый город в духе GTA. Скачать для Mac и iPhone.">
-<meta property="og:title" content="GTM — Grand TikTok Meme">
-<meta property="og:description" content="Мемный открытый город: тачки, зайцы, колобки и лайки. Скачать для Mac и iPhone.">
-<meta property="og:image" content="assets/characters.jpg">
-<link rel="icon" href="assets/logo.png">
+<title>GTM VI — Вайб-Сити · Klide Games</title>
+<meta name="description" content="GTM VI «Вайб-Сити» — Grand TikTok Meme 6 от Klide Games. 2012 год, мемы, катера и закат. Бета 0.1 для Mac и iPhone.">
+<meta property="og:title" content="GTM VI — Вайб-Сити">
+<meta property="og:description" content="Бета 0.1 вышла: Mac (DMG) и iPhone (IPA).">
+<meta property="og:image" content="assets/gtm6_logo.jpg">
+<link rel="icon" href="assets/gtm6_icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0b0710; --bg2:#140c1c; --pink:#ff2d8d; --pink2:#ff6fb5; --cyan:#22e6ff; --yellow:#ffd23f;
-    --text:#f4eef8; --muted:#a99bb8; --card:#1a1124; --line:#2c1e3a;
+    --bg:#0d0716; --card:#180d24; --line:#2e1c40; --text:#fbf3ff; --muted:#b9a6cc;
+    --pink:#ff3d9a; --orange:#ff9a3c; --gold:#ffd36b; --purple:#8a3cff; --cyan:#3ce0ff;
+    --sunset:linear-gradient(180deg,#ffd36b 0%,#ff9a3c 30%,#ff3d9a 62%,#8a3cff 100%);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.55;overflow-x:hidden}
   a{color:inherit}
+  img{display:block;max-width:100%}
   .wrap{max-width:1160px;margin:0 auto;padding:0 24px}
 
-  /* ---------- nav ---------- */
-  nav{position:sticky;top:0;z-index:20;background:rgba(11,7,16,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px}
-  .brand{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:24px;letter-spacing:1px;text-decoration:none}
-  .brand img{height:38px}
-  nav ul{display:flex;gap:26px;list-style:none;font-weight:600;font-size:15px}
-  nav ul a{text-decoration:none;color:var(--muted)} nav ul a:hover{color:var(--pink2)}
+  nav{position:sticky;top:0;z-index:20;background:rgba(13,7,22,.8);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:Anton,Impact,sans-serif;font-size:22px;letter-spacing:1px;text-decoration:none}
+  .brand img{height:36px;width:36px;border-radius:9px}
+  .brand b{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+  nav ul{display:flex;gap:24px;list-style:none;font-weight:600;font-size:15px}
+  nav ul a{text-decoration:none;color:var(--muted)} nav ul a:hover{color:var(--gold)}
 
-  /* ---------- hero ---------- */
-  .hero{position:relative;padding:72px 0 40px;overflow:hidden}
-  .hero::before{content:"";position:absolute;inset:-30% -10% auto -10%;height:120%;
-    background:radial-gradient(60% 50% at 75% 30%,rgba(255,45,141,.35),transparent 70%),
-               radial-gradient(40% 40% at 15% 70%,rgba(34,230,255,.18),transparent 70%);z-index:-1}
-  .hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+  .hero{position:relative;min-height:88vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero .bg{position:absolute;inset:0;background:url(assets/gtm6_ocean_drive.jpg) center/cover;filter:saturate(1.15)}
+  .hero::after{content:"";position:absolute;inset:0;background:
+     linear-gradient(180deg,rgba(13,7,22,.1) 0%,rgba(13,7,22,.35) 45%,var(--bg) 100%),
+     linear-gradient(90deg,rgba(13,7,22,.85) 0%,rgba(13,7,22,.2) 60%)}
+  .hero .wrap{position:relative;z-index:2;padding-bottom:70px;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:end}
   .tag{display:inline-flex;gap:8px;align-items:center;background:var(--pink);color:#fff;font-weight:800;font-size:13px;
-       letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px;transform:rotate(-2deg)}
-  .tag .dot{width:8px;height:8px;border-radius:50%;background:#fff;animation:pulse 1.4s infinite}
-  @keyframes pulse{50%{opacity:.25}}
-  .hero h1{font-family:Anton,Impact,sans-serif;font-size:clamp(52px,8vw,104px);line-height:.92;margin:22px 0 18px;letter-spacing:1px;
-           text-shadow:4px 4px 0 #000, 0 0 40px rgba(255,45,141,.35)}
-  .hero h1 span{color:var(--pink)}
-  .hero p.lead{font-size:19px;color:var(--muted);max-width:520px}
-  .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-  .hero-logo{width:100%;max-width:520px;justify-self:center;filter:drop-shadow(10px 10px 0 rgba(255,45,141,.55));transform:rotate(3deg);animation:float 5s ease-in-out infinite}
-  @keyframes float{50%{transform:rotate(1deg) translateY(-10px)}}
-
-  .btn{display:inline-flex;align-items:center;gap:10px;font-weight:800;text-decoration:none;padding:15px 24px;border-radius:14px;
-       border:2px solid transparent;transition:transform .15s, box-shadow .15s}
+       letter-spacing:.08em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+  .tag i{width:8px;height:8px;border-radius:50%;background:#fff;animation:p 1.4s infinite}
+  @keyframes p{50%{opacity:.25}}
+  h1{font-family:Anton,Impact,sans-serif;font-size:clamp(56px,9vw,124px);line-height:.9;margin:20px 0 14px;letter-spacing:1px}
+  h1 .vi{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 6px 30px rgba(255,61,154,.45))}
+  .lead{font-size:clamp(17px,2vw,21px);color:#eadcf5;max-width:560px}
+  .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:14px;font-weight:800;text-decoration:none;font-size:16px;transition:transform .15s}
   .btn:hover{transform:translateY(-2px)}
-  .btn-pink{background:var(--pink);color:#fff;box-shadow:0 8px 30px rgba(255,45,141,.4)}
-  .btn-ghost{border-color:var(--line);background:var(--card)}
-  .btn[aria-disabled="true"]{opacity:.55;cursor:not-allowed;pointer-events:none}
+  .btn.main{background:linear-gradient(90deg,var(--orange),var(--pink));color:#fff;box-shadow:0 10px 30px rgba(255,61,154,.35)}
+  .btn.ghost{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22)}
+  .btn small{display:block;font-weight:600;font-size:12px;opacity:.85}
+  .cover{border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);transform:rotate(2deg)}
 
-  /* ---------- sections ---------- */
-  section{padding:70px 0}
-  .kicker{color:var(--pink2);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:13px}
-  h2{font-family:Anton,Impact,sans-serif;font-size:clamp(36px,5vw,58px);letter-spacing:.5px;margin:6px 0 26px;line-height:1}
+  section{padding:80px 0}
+  h2{font-family:Anton,Impact,sans-serif;font-size:clamp(36px,5vw,58px);letter-spacing:1px;line-height:1;margin-bottom:14px}
+  h2 span{background:var(--sunset);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:640px;margin-bottom:36px}
 
-  /* downloads */
-  .version{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-bottom:26px;color:var(--muted)}
-  .chip{font-weight:800;font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-  .chip.warn{background:rgba(255,210,63,.12);border-color:rgba(255,210,63,.4);color:var(--yellow)}
-  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .dl{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;gap:12px;position:relative;overflow:hidden}
-  .dl .icon{font-size:40px}
-  .dl h3{font-size:22px}
-  .dl .meta{color:var(--muted);font-size:14px}
-  .dl .btn{margin-top:auto;justify-content:center}
-  .dl.soon{border-style:dashed}
-  .web{display:flex;flex-wrap:wrap;align-items:center;gap:18px;background:linear-gradient(120deg,rgba(255,45,141,.18),var(--card));border:1px solid var(--pink);border-radius:22px;padding:24px 26px;margin-bottom:20px}
-  .web .icon{font-size:40px}.web h3{font-size:24px}.web .meta{color:var(--muted);font-size:14px;margin-top:4px}.web .grow{flex:1;min-width:220px}
-  .web .b{background:var(--pink);color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:4px 9px;border-radius:999px;vertical-align:middle;margin-left:6px}
-  .dl.soon::after{content:"В РАЗРАБОТКЕ";position:absolute;top:22px;right:-38px;transform:rotate(35deg);background:var(--yellow);color:#000;
-       font-weight:800;font-size:11px;letter-spacing:.1em;padding:5px 44px}
-  details{margin-top:6px;font-size:14px;color:var(--muted)} summary{cursor:pointer;color:var(--text);font-weight:600}
-  details ol{padding-left:18px;margin-top:8px} details li{margin:4px 0}
+  .story{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .story p{color:#e5d6f2;margin-bottom:14px;font-size:17px}
+  .story img{border-radius:18px;border:1px solid var(--line)}
 
-  /* features */
-  .shot{width:100%;border-radius:22px;border:1px solid var(--line);display:block;margin-bottom:30px;background:#9aa0b0}
-  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-  .feat{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:20px}
-  .feat b{display:block;font-size:17px;margin:8px 0 4px} .feat span{color:var(--muted);font-size:14px} .feat .e{font-size:30px}
+  .heroes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .h{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;position:relative;overflow:hidden}
+  .h::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--c)}
+  .h b{font-family:Anton,Impact,sans-serif;font-size:28px;letter-spacing:.5px;display:block;margin-bottom:4px}
+  .h em{font-style:normal;color:var(--c);font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+  .h p{color:var(--muted);margin-top:10px;font-size:15px}
 
-  /* controls */
-  .keys{display:grid;grid-template-columns:repeat(2,1fr);gap:12px 30px;max-width:760px}
-  .key{display:flex;align-items:center;gap:14px;color:var(--muted)}
-  kbd{min-width:54px;text-align:center;font-family:Inter,sans-serif;font-weight:800;color:var(--text);background:var(--card);border:1px solid var(--line);
-      border-bottom-width:3px;border-radius:9px;padding:6px 10px}
+  .feats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .f{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+  .f img{aspect-ratio:16/9;object-fit:cover;width:100%}
+  .f div{padding:18px 20px 22px}
+  .f h3{font-size:19px;margin-bottom:6px}
+  .f p{color:var(--muted);font-size:15px}
 
-  /* GTM 2 */
-  .gtm2{position:relative;border-radius:28px;padding:56px 44px;overflow:hidden;border:1px solid var(--line);
-        background:linear-gradient(135deg,#1a0b26 0%,#2a0b2a 45%,#081e2a 100%)}
-  .gtm2::before{content:"2";position:absolute;right:-10px;bottom:-90px;font-family:Anton,Impact,sans-serif;font-size:420px;line-height:1;
-        color:rgba(255,45,141,.13)}
-  .gtm2 h2 span{color:var(--cyan)}
-  .gtm2 ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px;max-width:720px;margin:10px 0 28px;position:relative}
-  .gtm2 li::before{content:"▸ ";color:var(--pink)}
-  .gal{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:26px 0;position:relative}
-  .gal img{width:100%;border-radius:16px;border:1px solid var(--line);display:block}
-  .wide{width:100%;border-radius:18px;border:1px solid var(--line);margin:8px 0 6px;position:relative;background:#9aa0b0}
-  .cap{color:var(--muted);font-size:14px;margin-bottom:22px;position:relative}
-  .gtm2 .grid3{position:relative;margin-top:10px}
-  @media (max-width:560px){ .gal{grid-template-columns:1fr} }
-  .progress{max-width:520px;height:14px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
-  .progress i{position:absolute;inset:0 auto 0 0;width:7%;background:linear-gradient(90deg,var(--pink),var(--cyan));border-radius:999px;animation:load 3s ease-in-out infinite alternate}
-  @keyframes load{to{width:16%}}
+  .gallery{display:grid;grid-template-columns:2fr 1fr 1fr;grid-auto-rows:220px;gap:12px}
+  .gallery img{width:100%;height:100%;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+  .gallery img:first-child{grid-row:span 2}
 
-  footer{border-top:1px solid var(--line);padding:40px 0 60px;color:var(--muted);font-size:14px}
-  footer .cols{display:grid;grid-template-columns:1.2fr 2fr;gap:30px}
-  footer h4{color:var(--text);margin-bottom:8px}
-  footer li{list-style:none;margin:3px 0}
+  .dl{background:radial-gradient(70% 90% at 50% 0%,rgba(255,61,154,.22),transparent 70%)}
+  .plats{display:grid;grid-template-columns:1fr 1fr;gap:18px;max-width:900px}
+  .p{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:28px}
+  .p h3{font-family:Anton,Impact,sans-serif;font-size:30px;letter-spacing:.5px}
+  .p .meta{color:var(--muted);font-size:14px;margin:4px 0 18px}
+  .p ol{color:var(--muted);font-size:14px;margin:18px 0 0 18px}
+  .p ol li{margin-bottom:4px}
+  .soon{margin-top:18px;color:var(--muted);font-size:14px}
 
-  @media (max-width:900px){
-    .hero .wrap{grid-template-columns:1fr} .hero-logo{max-width:340px;order:-1}
-    .grid3,.grid4{grid-template-columns:1fr 1fr} nav ul{display:none}
-    .keys,.gtm2 ul,footer .cols{grid-template-columns:1fr}
+  footer{border-top:1px solid var(--line);padding:34px 0 48px;color:var(--muted);font-size:13px}
+  footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+  @media (max-width:860px){
+    nav ul{display:none}
+    .hero .wrap,.story,.plats{grid-template-columns:1fr}
+    .cover{display:none}
+    .heroes,.feats{grid-template-columns:1fr}
+    .gallery{grid-template-columns:1fr 1fr;grid-auto-rows:150px}
+    .gallery img:first-child{grid-column:span 2;grid-row:span 1}
   }
-  @media (max-width:560px){ .grid3,.grid4{grid-template-columns:1fr} .gtm2{padding:40px 24px} }
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
-  <a class="brand" href="#"><img src="assets/logo.png" alt="">GTM</a>
-  <ul><li><a href="#download">Скачать</a></li><li><a href="#game">Игра</a></li><li><a href="#controls">Управление</a></li><li><a href="#gtm2">GTM 2 🔥</a></li></ul>
+  <a class="brand" href="#"><img src="assets/gtm6_icon.png" alt="">GTM <b>VI</b></a>
+  <ul><li><a href="#story">Сюжет</a></li><li><a href="#heroes">Герои</a></li><li><a href="#features">Фишки</a></li><li><a href="#shots">Скрины</a></li><li><a href="#download">Скачать</a></li></ul>
 </div></nav>
 
-<header class="hero"><div class="wrap">
+<header class="hero">
+  <div class="bg"></div>
+  <div class="wrap">
+    <div>
+      <span class="tag"><i></i>Бета 0.1 вышла</span>
+      <h1>GRAND TIKTOK MEME <span class="vi">VI</span></h1>
+      <p class="lead">Вайб-Сити, 2012 год. Закат, пальмы, катера и мемы, которые ещё только становятся легендами. Три героя, один телефон и миллион просмотров на кону.</p>
+      <div class="btns">
+        <a class="btn main" href="#download">⬇ Скачать бету<small>&nbsp;Mac · iPhone</small></a>
+        <a class="btn ghost" href="#features">Что внутри</a>
+      </div>
+    </div>
+    <img class="cover" src="assets/gtm6_logo.jpg" alt="Логотип GTM VI">
+  </div>
+</header>
+
+<section id="story"><div class="wrap story">
   <div>
-    <span class="tag"><span class="dot"></span>GTM 3 «Мемские острова» вышел!</span>
-    <h1>GRAND<br><span>TIKTOK</span><br>MEME</h1>
-    <p class="lead">Мемный открытый город в духе GTA. Ты — начинающий блогер. Гоняй на тачках, снимай колобков и зайцев, набирай лайки и становись топом города.</p>
-    <div class="cta">
-      <a class="btn btn-ghost" href="play/">▶ Играть в браузере (бета)</a>
-      <a class="btn btn-pink" href="#gtm3">⬇ Скачать GTM 3</a>
-      <a class="btn btn-ghost" href="#gtm2">GTM 2</a>
-      <a class="btn btn-ghost" href="#download">GTM 1</a>
-    </div>
+    <h2>НАЗАД <span>В 2012</span></h2>
+    <p>Всё начинается как обычный день: открываешь телефон — а там «Нет сети». Экран моргает, и мир перематывается на десять лет назад.</p>
+    <p>Теперь на дворе 2012-й: Харлем Шейк, планкинг, старый ВМемах и МемТуб. Чтобы снова стать звездой, придётся снимать мемы с нуля — на телефон, который выглядит как настоящий айфон той эпохи.</p>
   </div>
-  <img class="hero-logo" src="assets/logo.png" alt="Grand TikTok Meme">
-</div></header>
+  <img src="assets/gtm6_phone.jpg" alt="Телефон MemOS 2012 в игре">
+</div></section>
 
-<section id="gtm3"><div class="wrap">
-  <div class="gtm2">
-    <span class="tag"><span class="dot"></span>Новое · главы 1–2</span>
-    <h2 style="margin-top:18px">GTM <span>3</span> — МЕМСКИЕ ОСТРОВА</h2>
-    <p class="lead" style="color:var(--muted);max-width:680px;position:relative">Целый архипелаг: Мемсква с ЖК «МемСтрой» из настоящих хрущёвок, стеклянная Мемсква-Сити, Мемкремль, зверинец ВДНМ, завод Свинтуса в Капотмемне и остров Бэйби-Бро. Сюжет с озвучкой: останови Свинтуса, который захватил весь ТикТок.</p>
-    <img class="wide" src="assets/gtm3_cover.jpg" alt="Обложка GTM 3" loading="lazy" style="max-width:420px">
-    <div class="gal">
-      <img src="assets/gtm3_shot1.jpg" alt="Ворота ЖК «МемСтрой»" loading="lazy">
-      <img src="assets/gtm3_shot2.jpg" alt="Мемутово с высоты" loading="lazy">
-      <img src="assets/gtm3_shot3.jpg" alt="Мемсква-Сити" loading="lazy">
-      <img src="assets/gtm3_shot4.jpg" alt="Мемкремль" loading="lazy">
-    </div>
-    <ul>
-      <li>9 островов, мосты и паром</li>
-      <li>Сюжетные миссии с озвучкой и субтитрами</li>
-      <li>Танцевальный баттл с Троллем Фанком</li>
-      <li>Босс — Пёс-Богомол</li>
-      <li>28 настоящих хрущёвок за забором ЖК</li>
-      <li>Небоскрёбы Мемсква-Сити и Мемкремль</li>
-      <li>Новые персонажи + все старые мемы</li>
-      <li>Угон тачек, смех-метр, карта как в GTA</li>
-    </ul>
-    <img class="wide" src="assets/gtm3_cast.jpg" alt="Новые персонажи GTM 3" loading="lazy">
-    <p class="cap">Новые персонажи: Тролль Фанк, Лохматый, Кролик-Лев и Пёс-Богомол.</p>
-    <div class="grid3">
-      <div class="dl">
-        <div class="icon">💻</div>
-        <h3>macOS — DMG</h3>
-        <div class="meta">GTM 3 · Mac на Apple Silicon · 157 МБ</div>
-        <details><summary>Как установить</summary><ol>
-          <li>Открой DMG и перетащи GTM 3 в «Программы».</li>
-          <li>Первый запуск: правый клик → «Открыть» → «Открыть».</li>
-        </ol></details>
-        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v3.0/GTM3_Memskie_Ostrova_v3.0.3.dmg">⬇ Скачать DMG</a>
-      </div>
-      <div class="dl">
-        <div class="icon">📱</div>
-        <h3>iPhone — IPA</h3>
-        <div class="meta">GTM 3 · iOS 15+ · 97 МБ</div>
-        <details><summary>Как установить</summary><ol>
-          <li>IPA без подписи — подпиши своим Apple ID через Sideloadly, ESign и т. п.</li>
-          <li>Джойстик слева, свайп справа — камера.</li>
-        </ol></details>
-        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v3.0/GTM3_Memskie_Ostrova_iPhone_v3.0.3.ipa">⬇ Скачать IPA</a>
-      </div>
-      <div class="dl">
-        <div class="icon">🤖</div>
-        <h3>Android — APK</h3>
-        <div class="meta">GTM 3 · Android 8+ · 64-бит · 98 МБ</div>
-        <details><summary>Как установить</summary><ol>
-          <li>Скачай APK на телефон и открой его.</li>
-          <li>Разреши «Установка из неизвестных источников», если Android спросит.</li>
-        </ol></details>
-        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v3.0/GTM3_Memskie_Ostrova_Android.apk">⬇ Скачать APK</a>
-      </div>
-    </div>
+<section id="heroes"><div class="wrap">
+  <h2>ТРИ <span>ГЕРОЯ</span></h2>
+  <p class="sub">Переключайся между ними прямо из телефона — через «Контакты». У каждого своя миссия.</p>
+  <div class="heroes">
+    <div class="h" style="--c:var(--gold)"><em>Миссия «Первый эфир»</em><b>Повар</b><p>Младший и самый хайповый. Снимает три мема по городу и заливает их в МемТуб через вайфай своего кафе.</p></div>
+    <div class="h" style="--c:var(--pink)"><em>Миссия «Флешмоб»</em><b>Канди Бобер</b><p>Королева Оушен-Драйва в красной шапке. Собирает толпу прохожих и устраивает Харлем Шейк на пляже.</p></div>
+    <div class="h" style="--c:var(--cyan)"><em>Миссия «Гонка на катерах»</em><b>Литвинков</b><p>Хозяин виллы и катера. Два круга вокруг острова против гидроциклов — и полиция на хвосте.</p></div>
   </div>
 </div></section>
 
-<section id="rustore" style="padding:10px 0 0"><div class="wrap">
-  <div style="position:relative;overflow:hidden;display:flex;flex-wrap:wrap;align-items:center;gap:22px;border:2px dashed rgba(0,119,255,.55);border-radius:22px;padding:26px 28px;background:linear-gradient(120deg,rgba(0,119,255,.16),rgba(255,45,141,.10))">
-    <div style="font-size:46px;line-height:1">📲</div>
-    <div style="flex:1;min-width:240px">
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <h3 style="font-size:26px;margin:0">Скоро в RuStore</h3>
-        <span style="background:#0077ff;color:#fff;font-weight:900;font-size:11px;letter-spacing:.12em;padding:5px 10px;border-radius:999px">СКОРО</span>
-      </div>
-      <p style="color:var(--muted);margin-top:6px">GTM 1 и GTM 2 «Мемск» для Android появятся в магазине RuStore — с автообновлениями. А пока качай APK ниже.</p>
-    </div>
-    <a class="btn btn-ghost" aria-disabled="true" style="border-color:rgba(0,119,255,.6)">⏳ Скоро</a>
+<section id="features"><div class="wrap">
+  <h2>ЧТО <span>ВНУТРИ</span></h2>
+  <p class="sub">Первая бета, но уже с кучей фишек.</p>
+  <div class="feats">
+    <div class="f"><img src="assets/gtm6_phone.jpg" alt=""><div><h3>Телефон MemOS 2012</h3><p>Экран блокировки со слайдером, иконки в стиле скевоморфизма, ВМемах, МемТуб, Галерея, Змейка, обои.</p></div></div>
+    <div class="f"><img src="assets/gtm6_selfie.jpg" alt=""><div><h3>Селфи и стримы</h3><p>Герой держит телефон в руке: позы, фильтры, фото и видеостримы прямо в МемТуб. Хайп растёт за каждый пост.</p></div></div>
+    <div class="f"><img src="assets/gtm6_speedboat.jpg" alt=""><div><h3>Катера и яхта</h3><p>Катер, яхта с интерьером, гонки по буйкам и полицейский катер, который не любит нарушителей.</p></div></div>
+    <div class="f"><img src="assets/gtm6_island.jpg" alt=""><div><h3>Вайб-Сити</h3><p>Пляж, Оушен-Драйв, даунтаун, виллы и остров — город в духе Майами, вечный закат.</p></div></div>
+    <div class="f"><img src="assets/gtm6_aerial.jpg" alt=""><div><h3>Карта как в GTA 6</h3><p>Квадратная минималистичная миникарта, метки миссий, хайп вместо денег.</p></div></div>
+    <div class="f"><img src="assets/gtm6_beach.jpg" alt=""><div><h3>Живой город</h3><p>Прохожие на пляже и на набережной, копы на тротуарах, машины на дорогах.</p></div></div>
   </div>
 </div></section>
 
-<section id="download"><div class="wrap">
-  <div class="kicker">Скачать</div>
-  <h2>GTM 1</h2>
-  <div class="version"><span class="chip">Версия 0.1</span><span class="chip warn">Ранний доступ — игра в разработке</span><span>Бесплатно</span></div>
-
-  <div class="web">
-    <div class="icon">🌐</div>
-    <div class="grow"><h3>Играть в браузере <span class="b">БЕТА</span></h3>
-      <div class="meta">Без установки, прямо на сайте · ~25 МБ · графика: низкая и средняя (Ультра — в DMG)</div></div>
-    <a class="btn btn-pink" href="play/">▶ Играть</a>
-  </div>
-
-  <div class="grid3">
-    <div class="dl">
-      <div class="icon">💻</div>
-      <h3>macOS — DMG</h3>
-      <div class="meta">Mac на Apple Silicon (M1–M4) · ~108 МБ</div>
-      <details><summary>Как установить</summary><ol>
-        <li>Открой DMG и перетащи игру в «Программы».</li>
-        <li>Первый запуск: правый клик по игре → «Открыть» → «Открыть» (приложение пока без подписи Apple).</li>
-      </ol></details>
-      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v0.1/GTM_Grand_TikTok_Meme_v0.1.1.dmg">⬇ Скачать DMG</a>
-    </div>
-
-    <div class="dl">
-      <div class="icon">📱</div>
-      <h3>iPhone — IPA</h3>
-      <div class="meta">iOS 15+ · ~51 МБ · порт на iPhone</div>
-      <details><summary>Как установить</summary><ol>
-        <li>IPA без подписи — подпиши её своим Apple ID через Sideloadly, ESign и т. п.</li>
-        <li>Установи и запускай: джойстик слева, свайп справа — камера.</li>
-      </ol></details>
-      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v0.1/GTM_iPhone_Port_v0.2.ipa">⬇ Скачать IPA</a>
-    </div>
-
-    <div class="dl">
-      <div class="icon">🤖</div>
-      <h3>Android — APK</h3>
-      <div class="meta">Android 8+ · 64-бит · ~47 МБ · порт на Android</div>
-      <details><summary>Как установить</summary><ol>
-        <li>Скачай APK на телефон и открой его.</li>
-        <li>Разреши «Установка из неизвестных источников», если Android спросит.</li>
-      </ol></details>
-      <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v0.1/GTM_Android_Port.apk">⬇ Скачать APK</a>
-    </div>
+<section id="shots"><div class="wrap">
+  <h2>СКРИ<span>НЫ</span></h2>
+  <p class="sub">Прямо из беты 0.1.</p>
+  <div class="gallery">
+    <img src="assets/gtm6_ocean_drive.jpg" alt="Оушен-Драйв">
+    <img src="assets/gtm6_villas.jpg" alt="Виллы">
+    <img src="assets/gtm6_yacht.jpg" alt="Яхта">
+    <img src="assets/gtm6_cafe.jpg" alt="Кафе «Повар»">
+    <img src="assets/gtm6_pier.jpg" alt="Пирс">
   </div>
 </div></section>
 
-<section id="game"><div class="wrap">
-  <div class="kicker">Что внутри</div>
-  <h2>Мемный город</h2>
-  <img class="shot" src="assets/characters.jpg" alt="Персонажи GTM: колобок, Шарик-водитель, свин-работяга, Бэйби-Бро и заяц">
-  <div class="grid4">
-    <div class="feat"><div class="e">🏙️</div><b>Открытый город</b><span>16 кварталов: небоскрёбы, кирпичные дома, парки, фонари, закатное солнце.</span></div>
-    <div class="feat"><div class="e">🚗</div><b>Тачки и дрифт</b><span>Садись в любую машину и гоняй по городу. Ручник — дрифт.</span></div>
-    <div class="feat"><div class="e">🥚</div><b>Мем-жители</b><span>Колобки, Шарик-водитель, свин в каске и босс района Бэйби-Бро.</span></div>
-    <div class="feat"><div class="e">❤️</div><b>Лайки</b><span>Снимай видосы с мемов и зайцев. Иногда ролик залетает в вирусные!</span></div>
-  </div>
-</div></section>
-
-<section id="controls"><div class="wrap">
-  <div class="kicker">Управление</div>
-  <h2>Как играть</h2>
-  <div class="keys">
-    <div class="key"><kbd>WASD</kbd>ходить / ехать</div>
-    <div class="key"><kbd>Мышь</kbd>камера</div>
-    <div class="key"><kbd>Shift</kbd>бег</div>
-    <div class="key"><kbd>Space</kbd>прыжок / дрифт</div>
-    <div class="key"><kbd>F</kbd>сесть в тачку / выйти</div>
-    <div class="key"><kbd>E</kbd>снять видос — лайки</div>
-    <div class="key"><kbd>Esc</kbd>пауза</div>
-    <div class="key"><kbd>📱</kbd>на iPhone — экранные кнопки</div>
-  </div>
-</div></section>
-
-<section id="gtm2"><div class="wrap">
-  <div class="gtm2">
-    <span class="tag"><span class="dot"></span>Вышел · ранний доступ</span>
-    <h2 style="margin-top:18px">GTM <span>2</span> — МЕМСК</h2>
-    <p class="lead" style="color:var(--muted);max-width:680px;position:relative">Огромный город по своей карте: хрущёвки Спальника, высотки Центра, порт, пляж с колесом обозрения и Остров кроликов. Угоняй тачки, фармь лайки и не попадись модераторам.</p>
-    <div class="gal">
-      <img src="assets/gtm2_shot1.jpg" alt="Хрущёвки и угнанная жига" loading="lazy">
-      <img src="assets/gtm2_shot2.jpg" alt="Большая карта Мемска" loading="lazy">
-      <img src="assets/gtm2_shot4.jpg" alt="Свин-работяга гуляет по городу" loading="lazy">
-      <img src="assets/gtm2_shot3.jpg" alt="Выбор аватарки" loading="lazy">
+<section id="download" class="dl"><div class="wrap">
+  <h2>СКА<span>ЧАТЬ</span></h2>
+  <p class="sub">Бета 0.1 — это ранняя версия: возможны баги. Нашёл — пиши, починим.</p>
+  <div class="plats">
+    <div class="p">
+      <h3>Mac</h3>
+      <div class="meta">DMG · ≈208 МБ</div>
+      <a class="btn main" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v6.0/GTM_VI_VibeCity_v0.1.0.dmg">⬇ Скачать DMG</a>
+      <ol>
+        <li>Открой DMG и перетащи GTM VI в «Программы».</li>
+        <li>Первый запуск: правый клик по игре → «Открыть».</li>
+        <li>Управление: WASD, мышь, Tab — телефон, G — начать миссию, F — сесть в катер.</li>
+      </ol>
     </div>
-    <ul>
-      <li>Город раза в 3 больше, чем в GTM 1</li>
-      <li>Мини-карта и большая карта как в GTA (M)</li>
-      <li>Здоровье, смех-метр и РЖАКА-режим ×2</li>
-      <li>Угон тачек — водила орёт «Эй, 67!»</li>
-      <li>Бан-уровень: за тобой гоняют модераторы</li>
-      <li>10 аватарок: новые люди + мемы из GTM 1 (C)</li>
-      <li>Советские тачки: жига, такси, буханка</li>
-      <li>Новый свет, тени и хрущёвки с балконами</li>
-    </ul>
-    <img class="wide" src="assets/gtm2_cast.jpg" alt="Персонажи GTM 2" loading="lazy">
-    <p class="cap">Новые персонажи: блогер, тиктокерша, таксист Шарик, свин в каске, Бэйби-Бро 2.0 и модератор.</p>
-    <img class="wide" src="assets/gtm2_cars.jpg" alt="Тачки GTM 2" loading="lazy">
-    <p class="cap">Тачки Мемска: жига, хэтчбек, такси, машина модераторов и буханка.</p>
-    <div class="grid3">
-      <div class="dl">
-        <div class="icon">💻</div>
-        <h3>macOS — DMG</h3>
-        <div class="meta">GTM 2 · Mac на Apple Silicon</div>
-        <details><summary>Как установить</summary><ol>
-          <li>Открой DMG и перетащи GTM 2 в «Программы».</li>
-          <li>Первый запуск: правый клик → «Открыть» → «Открыть».</li>
-        </ol></details>
-        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v2.0/GTM2_Memsk_v2.0.dmg">⬇ Скачать DMG</a>
-      </div>
-      <div class="dl">
-        <div class="icon">📱</div>
-        <h3>iPhone — IPA</h3>
-        <div class="meta">GTM 2 · iOS 15+ · порт на iPhone</div>
-        <details><summary>Как установить</summary><ol>
-          <li>IPA без подписи — подпиши своим Apple ID через Sideloadly, ESign и т. п.</li>
-          <li>Джойстик слева, свайп справа — камера.</li>
-        </ol></details>
-        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v2.0/GTM2_Memsk_iPhone_v2.1.ipa">⬇ Скачать IPA</a>
-      </div>
-      <div class="dl">
-        <div class="icon">🤖</div>
-        <h3>Android — APK</h3>
-        <div class="meta">GTM 2 · Android 8+ · 64-бит · ~80 МБ</div>
-        <details><summary>Как установить</summary><ol>
-          <li>Скачай APK на телефон и открой его.</li>
-          <li>Разреши «Установка из неизвестных источников», если Android спросит.</li>
-        </ol></details>
-        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v2.0/GTM2_Memsk_Android.apk">⬇ Скачать APK</a>
-      </div>
+    <div class="p">
+      <h3>iPhone</h3>
+      <div class="meta">IPA без подписи · ≈272 МБ</div>
+      <a class="btn main" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v6.0/GTM_VI_VibeCity_iPhone_v0.1.0.ipa">⬇ Скачать IPA</a>
+      <ol>
+        <li>Подпиши IPA своим Apple ID: Sideloadly, ESign или AltStore.</li>
+        <li>Установи и доверь разработчику в Настройках.</li>
+        <li>Управление на экране: джойстик, кнопки «Телефон» и «Начать».</li>
+      </ol>
     </div>
   </div>
+  <p class="soon">Android и Windows — скоро.</p>
 </div></section>
 
-<footer><div class="wrap cols">
-  <div>
-    <h4>GTM — Grand TikTok Meme</h4>
-    <p>Игра: Лева Некрасов · 2026<br>Unity 6 · URP</p>
-    <p style="margin-top:10px">Фан-пародия, не связана с Rockstar Games или TikTok.</p>
-  </div>
-  <div>
-    <h4>Авторы ассетов</h4>
-    <ul>
-      <li>Пикап — Quaternius (CC0)</li>
-      <li>Range Rover — IvOfficial, poly.pizza (CC-BY 3.0)</li>
-      <li>Заяц (Jackrabbit) — Poly by Google, poly.pizza (CC-BY 3.0)</li>
-      <li>Текстуры — ambientCG и Poly Haven (CC0)</li>
-    </ul>
-  </div>
+<footer><div class="wrap">
+  <div>© 2026 Klide Games · GTM VI «Вайб-Сити» — фанатская мем-игра, не связана с Rockstar Games.</div>
+  <div>3D-модели: авторы Sketchfab (CC BY) · иконки: iCandies · небо и обои: Poly Haven (CC0). Полные титры — в игре.</div>
 </div></footer>
 
 </body>
