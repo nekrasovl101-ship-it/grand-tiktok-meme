@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>GTM 5 «Санкт-Мемсбург» — в браузере</title>
+<link rel="icon" href="../assets/gtm5_icon.png">
+<style>
+  :root{--pink:#ff2d8d;--bg:#0b0b12;--card:#15151f;--line:#2a2a3a;--text:#f3f3f7;--muted:#9a9ab0;--yellow:#ffd23f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+  header{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line)}
+  header a.back{color:var(--muted);text-decoration:none;font-weight:700} header a.back:hover{color:var(--text)}
+  header img{height:34px;border-radius:8px}
+  .beta{background:var(--pink);color:#fff;font-weight:900;font-size:12px;letter-spacing:.12em;padding:5px 10px;border-radius:999px}
+  header .sp{flex:1}
+  header button{background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer}
+  main{display:flex;flex-direction:column;align-items:center;padding:18px}
+  #box{position:relative;width:min(100%,calc((100vh - 190px)*16/9));aspect-ratio:16/9;background:#000;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  #unity-canvas{width:100%;height:100%;display:block;background:#000}
+  #loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(circle at 50% 40%,#2a0f22,#000 70%)}
+  #loader img{width:min(34%,300px);border-radius:24px}
+  .bar{width:min(70%,460px);height:12px;border-radius:99px;background:#222;overflow:hidden}
+  .bar div{height:100%;width:0;background:var(--pink);transition:width .2s}
+  #pct{color:var(--muted);font-weight:700;text-align:center}
+  .tips{max-width:960px;margin-top:14px;color:var(--muted);font-size:14px;line-height:1.6;text-align:center}
+  .tips b{color:var(--text)} .warn{color:var(--yellow)}
+  #err{display:none;position:absolute;inset:auto 0 0 0;background:#b3123e;color:#fff;padding:10px;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../">← На сайт</a>
+  <img src="../assets/gtm5_icon.png" alt="">
+  <span class="beta">БРАУЗЕРНАЯ ВЕРСИЯ</span>
+  <span class="sp"></span>
+  <button id="fs">⛶ На весь экран</button>
+</header>
+<main>
+  <div id="box">
+    <canvas id="unity-canvas" tabindex="-1"></canvas>
+    <div id="loader"><img src="../assets/gtm5_icon.png" alt=""><div class="bar"><div id="fill"></div></div><div id="pct">Загрузка… 0%</div></div>
+    <div id="err"></div>
+  </div>
+  <p class="tips">
+    <b>WASD</b> — ходить · <b>мышь</b> — камера · <b>Shift</b> — бег · <b>Пробел</b> — прыжок · <b>F</b> — действие · <b>Tab</b> — телефон · <b>Esc</b> — пауза<br>
+    Кликни по игре, чтобы захватить мышь. <span class="warn">Это облегчённая версия: текстуры попроще, без видео-вставок. Полная — в DMG.</span><br>
+    Первая загрузка большая — дальше игра берётся из кэша браузера. Лучше всего в Chrome на компе, на телефонах не пойдёт.
+  </p>
+</main>
+<script>
+  const canvas = document.querySelector("#unity-canvas");
+  const err = (m) => { const e = document.querySelector("#err"); e.textContent = m; e.style.display = "block"; };
+  const fill = document.querySelector("#fill"), pct = document.querySelector("#pct");
+  if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) err("На телефоне браузерная версия не запустится — открой сайт на компьютере.");
+  // the game data is split into parts (GitHub limit 100 MB per file) — download them and glue into one blob
+  async function dataUrl() {
+    const parts = 0;
+    if (!parts) return "Build/Web5.data.unityweb";
+    const sizes = []; let got = 0, total = 0; const blobs = [];
+    for (let i = 0; i < parts; i++) {
+      const r = await fetch("Build/Web5.data.unityweb.part" + i);
+      if (!r.ok) throw "часть " + i + ": " + r.status;
+      const len = +r.headers.get("Content-Length") || 90 * 1048576; total += len;
+      const rd = r.body.getReader(); const chunks = [];
+      for (;;) { const { done, value } = await rd.read(); if (done) break; chunks.push(value); got += value.length;
+        const p = got / (90 * 1048576 * parts); fill.style.width = Math.min(60, p * 60) + "%"; pct.textContent = "Скачиваю игру… " + Math.round(got / 1048576) + " МБ"; }
+      blobs.push(new Blob(chunks));
+    }
+    return URL.createObjectURL(new Blob(blobs));
+  }
+  dataUrl().then((data) => {
+    const config = {
+      dataUrl: data,
+      frameworkUrl: "Build/Web5.framework.js.unityweb",
+      codeUrl: "Build/Web5.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "Klide Games",
+      productName: "GTM 5 Browser",
+      productVersion: "5.0-web",
+      showBanner: (msg, type) => { if (type === "error") err(msg); else console.log(msg); },
+    };
+    const s = document.createElement("script");
+    s.src = "Build/Web5.loader.js";
+    s.onload = () => {
+      createUnityInstance(canvas, config, (p) => {
+        fill.style.width = (60 + p * 40) + "%"; pct.textContent = "Запускаю… " + Math.round(p * 100) + "%";
+      }).then((inst) => {
+        document.querySelector("#loader").style.display = "none";
+        document.querySelector("#fs").onclick = () => inst.SetFullscreen(1);
+      }).catch((m) => err("Не запустилось: " + m));
+    };
+    s.onerror = () => err("Не удалось загрузить игру. Обнови страницу.");
+    document.body.appendChild(s);
+  }).catch((m) => err("Не скачалось: " + m + ". Обнови страницу."));
+</script>
+</body>
+</html>
