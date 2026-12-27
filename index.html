@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GTM — Grand TikTok Meme · Klide Games · GTM VI «Вайб-Сити»</title>
-<meta name="description" content="GTM — Grand TikTok Meme от Klide Games. Новое: GTM VI «Вайб-Сити» (бета 0.1) для Mac и iPhone. Плюс все прошлые части.">
+<title>GTM — Grand TikTok Meme · Klide Games · GTM VII (бета)</title>
+<meta name="description" content="GTM — Grand TikTok Meme от Klide Games. Проект закрыт. Последняя часть — GTM VII «Мемтеринбург» (бета 0.1) для Mac. Плюс все прошлые части.">
 <meta property="og:title" content="GTM — Grand TikTok Meme">
-<meta property="og:description" content="GTM VI «Вайб-Сити» — бета 0.1: Mac и iPhone.">
-<meta property="og:image" content="assets/gtm6_logo.jpg">
+<meta property="og:description" content="Проект закрыт. Последняя часть — GTM VII «Мемтеринбург», бета 0.1 для Mac.">
+<meta property="og:image" content="assets/gtm7_logo.jpg">
 <link rel="icon" href="assets/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
@@ -172,15 +172,31 @@
   .cd div{background:rgba(0,0,0,.35);border:1px solid rgba(255,201,60,.3);border-radius:14px;padding:10px 16px;min-width:84px;text-align:center}
   .cd b{display:block;font-family:Anton,Impact,sans-serif;font-size:38px;color:#ffc93c;line-height:1.1}
   .cd small{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
-  @media (max-width:800px){.gtm7{grid-template-columns:1fr}.gtm7 img{max-width:240px}}
+  @media (max-width:800px){.gtm7{grid-template-columns:1fr}.gtm7>img{max-width:240px}}
+  .gtm7 .gal img{border-radius:16px;box-shadow:none;transform:none;max-width:none}
+  .gtm7 .full{grid-column:1/-1;min-width:0}
+  .gtm7 ul{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:10px 30px;max-width:720px;margin-bottom:24px}
+  .gtm7 li::before{content:"▸ ";color:#ffc93c}
+  .gtm7 .dl{max-width:480px}
+  .gtm7 details ol{display:block}.gtm7 details li::before{content:none}
+  @media (max-width:560px){.gtm7 ul{grid-template-columns:1fr}}
+  .closed{padding:0;background:#2a0b16;border-bottom:1px solid rgba(255,45,141,.45)}
+  .closed .wrap{padding-top:22px;padding-bottom:22px}
+  .closed h2{font-size:clamp(28px,4vw,42px);margin:0 0 8px}
+  .closed p{max-width:760px;color:#e8dff0}
 </style>
 </head>
 <body>
 
 <nav><div class="wrap">
   <a class="brand" href="#"><img src="assets/logo.png" alt="">GTM</a>
-  <ul><li><a href="#gtm7">GTM VII</a></li><li><a href="#gtm6">GTM VI 🔥</a></li><li><a href="#news">Новости</a></li><li><a href="#gtm5">GTM 5</a></li><li><a href="#gtm4">GTM 4</a></li><li><a href="#gtm3">GTM 3</a></li><li><a href="#gtm2">GTM 2</a></li><li><a href="#download">GTM 1</a></li></ul>
+  <ul><li><a href="#gtm7">GTM VII</a></li><li><a href="#gtm6">GTM VI</a></li><li><a href="#news">Новости</a></li><li><a href="#gtm5">GTM 5</a></li><li><a href="#gtm4">GTM 4</a></li><li><a href="#gtm3">GTM 3</a></li><li><a href="#gtm2">GTM 2</a></li><li><a href="#download">GTM 1</a></li></ul>
 </div></nav>
+
+<section class="closed" id="closed" style="scroll-margin-top:64px"><div class="wrap">
+  <h2>Проект GTM закрыт</h2>
+  <p>Разработчик устал, и новых частей больше не будет. Напоследок выкладываем GTM VII в бета-версии — такой, какая она есть. Спасибо всем, кто играл!</p>
+</div></section>
 
 <header class="hero5 hero6"><div class="bg"></div><div class="wrap">
   <div class="studio">KLIDE GAMES ПРЕДСТАВЛЯЕТ</div>
@@ -193,7 +209,8 @@
   </div>
   <p class="lead">Открываешь телефон — «Нет сети». Мир перематывается в 2012-й: Харлем Шейк, планкинг, старый ВМемах и МемТуб. Закат, пальмы, катера — и три героя, которым снова надо стать звёздами.</p>
   <div class="cta">
-    <a class="btn btn-pink" href="#gtm6">⬇ Скачать GTM VI</a>
+    <a class="btn btn-pink" href="#gtm7">⬇ Скачать GTM VII (бета)</a>
+    <a class="btn btn-ghost" href="#gtm6">⬇ Скачать GTM VI</a>
     <a class="btn btn-ghost" href="#news">📰 Новости</a>
     <a class="btn btn-ghost" href="#gtm5">GTM 5</a>
     <a class="btn btn-ghost" href="#gtm4">GTM 4</a>
@@ -206,16 +223,40 @@
   <div class="gtm7">
     <img src="assets/gtm7_logo.jpg" alt="Обложка GTM VII" loading="lazy">
     <div>
-      <span class="tag" style="background:#7a7a86"><span class="dot"></span>Перенесена</span>
+      <span class="tag" style="background:#ffc93c;color:#1c1606">Бета 0.1 · Mac</span>
       <h2>GTM <span>VII</span></h2>
-      <div class="date">Выход перенесён · новая дата пока неизвестна</div>
-      <p style="color:var(--muted);margin-top:8px;max-width:560px">Седьмая часть Grand TikTok Meme от Klide Games переносится. Когда она выйдет, пока неизвестно — следи за новостями на сайте.</p>
+      <div class="date">МЕМТЕРИНБУРГ · последняя часть серии</div>
+      <p style="color:var(--muted);margin-top:8px;max-width:560px">25 декабря, до Нового года 6 дней, а школьник Левли проспал контрольную. Заснеженный Мемтеринбург, школа №67, каток, лес Шарташ и ёлка на площади.</p>
+    </div>
+    <div class="full">
+      <div class="nomobile" style="margin:0 0 6px">⚠️ <b>Это бета-версия.</b> Игра не доделана, возможны баги. Проект закрыт, поэтому обновлений не будет.</div>
+      <div class="gal">
+        <img src="assets/gtm7_square.jpg" alt="Ёлка на площади Мемтеринбурга" loading="lazy">
+        <img src="assets/gtm7_school.jpg" alt="Школа №67" loading="lazy">
+        <img src="assets/gtm7_circus.jpg" alt="Цирк" loading="lazy">
+        <img src="assets/gtm7_tower.jpg" alt="Белая башня" loading="lazy">
+      </div>
+      <ul>
+        <li>5 миссий: от «Проспал!» до «Ёлки»</li>
+        <li>Школа с коридором, классом и спортзалом</li>
+        <li>Гонка по катку на время</li>
+        <li>Зайцы Петрики в лесу Шарташ</li>
+        <li>Жигули и гололёд</li>
+        <li>Куранты и салют на Новый год</li>
+      </ul>
+      <div class="dl">
+        <div class="icon">💻</div>
+        <h3>macOS — DMG</h3>
+        <div class="meta">GTM VII · бета 0.1 · Mac на Apple Silicon · macOS 12+ · 109 МБ</div>
+        <details><summary>Как установить</summary><ol><li>Открой DMG и перетащи игру в «Программы».</li><li>Первый запуск: правый клик → «Открыть» → «Открыть». Если macOS не пускает: «Системные настройки» → «Конфиденциальность и безопасность» → «Всё равно открыть».</li><li>WASD и мышь, G — начать миссию, F — сесть в машину.</li></ol></details>
+        <a class="btn btn-pink" href="https://github.com/nekrasovl101-ship-it/grand-tiktok-meme/releases/download/v7.0/GTM_VII_Memterinburg_v0.1.0.dmg">⬇ Скачать DMG</a>
+      </div>
     </div>
   </div>
 </div></section>
 <section id="gtm6"><div class="wrap">
   <div class="gtm2 gtm6">
-    <span class="tag"><span class="dot"></span>Новое · бета 0.1</span>
+    <span class="tag"><span class="dot"></span>Вышла · бета 0.1</span>
     <h2 style="margin-top:18px">GTM <span>VI</span> — ВАЙБ-СИТИ</h2>
     <p class="lead" style="color:var(--muted);max-width:700px;position:relative">Город в духе Майами, вечный закат, 2012 год. Снимай мемы на телефон MemOS, стримь в МемТуб, гоняй на катерах вокруг острова и переключайся между героями прямо через «Контакты».</p>
     <div class="heroes6">
@@ -259,6 +300,16 @@
   <div class="kicker">Новости Klide Games</div>
   <h2>Что нового</h2>
   <div class="news">
+    <article><img src="assets/gtm7_logo.jpg" alt="GTM VII" loading="lazy"><div class="in">
+      <time>27 декабря 2026</time>
+      <h3>Проект GTM закрыт</h3>
+      <p>Разработчик устал. Новых частей и обновлений больше не будет. Все вышедшие игры остаются на сайте. Спасибо, что играли!</p>
+      <a class="more" href="#closed">Подробнее →</a></div></article>
+    <article class="big"><img src="assets/gtm7_square.jpg" alt="Ёлка на площади в GTM VII" loading="lazy"><div class="in">
+      <time>27 декабря 2026</time>
+      <h3>GTM VII «Мемтеринбург» — бета 0.1 вышла</h3>
+      <p>Последняя часть серии: зимний город, школьник Левли и 5 миссий до Нового года. Это бета-версия для Mac.</p>
+      <a class="more" href="#gtm7">Скачать →</a></div></article>
     <article><img src="assets/gtm7_logo.jpg" alt="GTM VII" loading="lazy"><div class="in">
       <time>9 декабря 2026</time>
       <h3>GTM VII перенесена</h3>
@@ -627,6 +678,7 @@
       <li>Заяц (Jackrabbit) — Poly by Google, poly.pizza (CC-BY 3.0)</li>
       <li>Текстуры и HDRI — ambientCG и Poly Haven (CC0)</li>
       <li>GTM 5, модели стройки (Sketchfab, CC BY 4.0): Tower crane KB-674 и Kraz 250 mixer — Randonavt; Realistic Metal Scaffolding — Jungle Jim; House under construction 01 — archiwum_xyz; Бытовка — ЛСТК Строй Стиль; Portable Toilet Cabin — Seven.Four; Roadsign &amp; Cones Pack — kris vidotto; Concrete Barrier — neverfollow81; Construction Pallet — Coozy; Classic Shipping Container — Sebastian Webster; Hitachi excavator — Lassi Kaukonen; Wire mesh fence — Every 3D; Crowd control barrier — Rylae Shylna; Construction Site Asset Pack — vmatthew. Construction Scaffold coverage — assetfactory (Sketchfab Free Standard)</li>
+      <li><details><summary>GTM VII, модели Sketchfab (40)</summary>Лицензия <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, модели упрощены и изменены для игры: Brezhnev House (Brezhnevka) Russian Panel House — <a href="https://sketchfab.com/apolllo6">apolllo6</a>; Old Russian bus stop — <a href="https://sketchfab.com/halkiridze">halkiridze</a>; Yekaterinburg State Circus Building — <a href="https://sketchfab.com/fdgasd7">Arsen Ismailov</a>; Classroom Furniture — <a href="https://sketchfab.com/elven_mustache">elven_mustache</a>; PO-2 concrete fence wall triplet — <a href="https://sketchfab.com/oyez">Cyril Demetrius</a>; Small self-stand fence OKP — <a href="https://sketchfab.com/aleksey-k">Aleksey Kozhemyakin</a>; Realistic fir trees pack (LODS, gameready) — <a href="https://sketchfab.com/lolipop_1707">LOLIPOP</a>; long frozen street - PBR — <a href="https://sketchfab.com/spleen.vision">SPLEEN VISION</a>; Abandoned Soviet Garages Pack Game-Ready — <a href="https://sketchfab.com/olegolegperepelica">olegolegperepelica</a>; Modular Gym — <a href="https://sketchfab.com/kristnbrown">Kristen Brown</a>; Hammer and Sickle Monument — <a href="https://sketchfab.com/beyter">beyter</a>; Ice Castles NY — Ice Formations — <a href="https://sketchfab.com/kalois">Katie A.</a>; Kamaz 5330 — <a href="https://sketchfab.com/davidbroutian">Brout</a>; Khrushchevka — <a href="https://sketchfab.com/quizzes">quizzes</a>; Simple 90&#x27;s Kiosk — <a href="https://sketchfab.com/Vagabondare">Vagabondare</a>; House of Kruglov — <a href="https://sketchfab.com/duhazzz2015">D.U.H</a>; Worn School Lockers — <a href="https://sketchfab.com/SethBlaine">Seth Blaine</a>; Ekaterinburg House of Merchant Babikov — <a href="https://sketchfab.com/trolleway">trolleway</a>; residential complex modern apartment building — <a href="https://sketchfab.com/saakbary64">saeedakbari</a>; Soviet panel house built in the 1970s — <a href="https://sketchfab.com/UnkaII">Unka II</a>; Russian Panel House — <a href="https://sketchfab.com/c01l3d">C01L3D</a>; Pine trees pack (lowpoly, game ready, LODs) — <a href="https://sketchfab.com/lolipop_1707">LOLIPOP</a>; Russian GAZ-233036 (police) — <a href="https://sketchfab.com/Hsu.Pei.Ge">Basic Hsu</a>; A Post-Soviet Classroom — <a href="https://sketchfab.com/Gnossiennes">Gnossiennes</a>; Modular Russian Road Signs Pack (URBAN) — <a href="https://sketchfab.com/UnkaII">Unka II</a>; school building — <a href="https://sketchfab.com/swjeta">swjeta</a>; School Desk — <a href="https://sketchfab.com/barism09">barism09</a>; SKYSCRAPER — <a href="https://sketchfab.com/mitya-petrov">Mitya Petrov</a>; Rusty Soviet Slide — <a href="https://sketchfab.com/shtran">shtran</a>; Snowman — <a href="https://sketchfab.com/alixor22">alixor22</a>; Soviet Streetlight Pack — <a href="https://sketchfab.com/UnkaII">UnkaII</a>; Russian Building Stalinka With Lods Game Ready — <a href="https://sketchfab.com/hambaryansergo">Hambar1an</a>; Street Lamp — <a href="https://sketchfab.com/bez_glaza">bez_glaza</a>; USSR Swings — <a href="https://sketchfab.com/se660745">TheLastCookie-404</a>; VAZ-2104 FREE — <a href="https://sketchfab.com/SevKa">sMoKi</a>; LADA 2107 — <a href="https://sketchfab.com/tiunov.se">tiunov.se</a>; White Tower, Uralmash, Constructivist — <a href="https://sketchfab.com/monray">monray</a>; Christmas decorations — <a href="https://sketchfab.com/RebuilderAI-vrin">rebuilderai</a>; Zhiguli Soviet Cars — <a href="https://sketchfab.com/spacelynxcanfly">spacelynxcanfly</a>. Sketchfab Standard: Soviet building (хрущёвка) — <a href="https://sketchfab.com/ClimbAsOndra">George B</a>.</details></li>
     </ul>
   </div>
 </div></footer>
